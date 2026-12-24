@@ -1,0 +1,81 @@
+[project]
+name = "tap-grades"
+version = "0.1.0"
+description = "Singer tap for Grades.com reviews: businesses, reviews from Google and other review sites, and review totals. Built with the Meltano Singer SDK."
+readme = "README.md"
+authors = [{ name = "Grades.com", email = "support@grades.com" }]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = [
+    "ELT",
+    "Grades.com",
+    "Meltano",
+    "Singer",
+    "meltano-sdk",
+    "reviews",
+    "online reviews",
+    "Google reviews",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "singer-sdk~=0.55.0",
+    "requests~=2.32",
+    "typing-extensions>=4.5.0; python_version < '3.12'",
+]
+
+[project.urls]
+Homepage = "https://www.grades.com"
+Documentation = "https://www.grades.com/developers"
+Repository = "https://github.com/smart-sites/tap-grades"
+Issues = "https://github.com/smart-sites/tap-grades/issues"
+
+[project.scripts]
+tap-grades = "tap_grades.tap:TapGrades.cli"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "requests-mock>=1.12",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-requests",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["tap_grades"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "S", "ANN", "D"]
+ignore = ["D203", "D213", "COM812", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "ANN", "D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+ignore_missing_imports = true

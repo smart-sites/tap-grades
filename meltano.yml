@@ -1,0 +1,55 @@
+version: 1
+send_anonymous_usage_stats: false
+project_id: tap-grades-example
+default_environment: dev
+environments:
+  - name: dev
+plugins:
+  extractors:
+    - name: tap-grades
+      namespace: tap_grades
+      pip_url: git+https://github.com/smart-sites/tap-grades.git
+      executable: tap-grades
+      capabilities:
+        - state
+        - catalog
+        - discover
+        - about
+        - stream-maps
+      settings:
+        - name: api_key
+          kind: string
+          label: API Key
+          description: A Grades.com API key with the scopes reviews:read and companies:read. Create one at https://my.grades.com/connect.
+          sensitive: true
+        - name: start_date
+          kind: date_iso8601
+          label: Start Date
+          description: Sync reviews published on or after this date. Empty = every review.
+        - name: company_ids
+          kind: array
+          label: Company IDs
+          description: Optional uuids of the businesses to sync. Empty = every business the key reaches.
+        - name: stats_window_days
+          kind: integer
+          label: Review Stats Window (Days)
+          value: 30
+          description: Days covered by the review_stats stream, ending today (UTC). 1 to 366.
+        - name: api_url
+          kind: string
+          label: API URL
+          value: https://app.grades.com/api/v1
+          description: The Grades.com API base URL. Change only for testing.
+      settings_group_validation:
+        - [api_key]
+      config:
+        start_date: "2025-01-01T00:00:00Z"
+        stats_window_days: 30
+      select:
+        - companies.*
+        - reviews.*
+        - review_stats.*
+  loaders:
+    - name: target-jsonl
+      variant: andyh1203
+      pip_url: target-jsonl

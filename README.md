@@ -110,7 +110,7 @@ uv run ruff check .
 uv run tap-grades --about --format=json
 ```
 
-Tests use mocked HTTP only (no API key needed): pagination, incremental reads, 401, 429 with `Retry-After`, skipped businesses and an end-to-end run of all three streams.
+Tests use mocked HTTP only (no API key needed): pagination, incremental reads, 401, 429 with `Retry-After`, skipped businesses, an end-to-end run of all three streams, and the Meltano Singer SDK's standard tap tests (`tests/test_core.py`).
 
 ## Links
 

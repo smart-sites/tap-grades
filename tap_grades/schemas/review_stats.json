@@ -12,6 +12,12 @@
       "type": "string",
       "format": "date"
     },
+    "timezone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "total": {
       "type": [
         "integer",
